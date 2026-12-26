@@ -1,4 +1,4 @@
-"""Combine timestamped specialist proposals without using future information."""
+"""Filter timestamped specialist proposals and combine their scores."""
 
 from dataclasses import dataclass
 import math
@@ -21,6 +21,7 @@ class Decision:
 
 
 def combine(packets, now, max_age, threshold=0.2, min_sources=2):
+    """Combine available proposals, abstaining on low quorum or weak scores."""
     if any(type(value) is not int for value in (now, max_age, min_sources)):
         raise ValueError("clock, age and quorum must be integers")
     if max_age < 0 or not 0 <= threshold <= 1 or min_sources < 1:
